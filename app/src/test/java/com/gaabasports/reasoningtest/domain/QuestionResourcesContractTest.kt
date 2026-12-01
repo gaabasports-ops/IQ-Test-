@@ -59,6 +59,19 @@ class QuestionResourcesContractTest {
         }
     }
 
+    @Test
+    fun `every level, rating and section label exists in strings xml`() {
+        val keys = Level.entries.flatMap { listOf(it.labelKey, it.descriptionKey) } +
+            Rating.entries.flatMap { listOf(it.labelKey, it.commentKey) } +
+            QuestionSection.entries.map { it.labelKey }
+
+        keys.forEach { key ->
+            assertTrue(StringResourceTable.entries.containsKey(key), "Missing <string name=\"$key\">")
+            assertTrue(StringResourceTable.argumentCount(key) == 0, "\"$key\" should not take arguments")
+        }
+        assertEquals(keys.size, keys.toSet().size, "Duplicate keys")
+    }
+
     /** Collects every (key, argument count) pair reachable from a large sample of tests. */
     private fun usedMessages(): Map<String, Int> {
         val used = HashMap<String, Int>()
