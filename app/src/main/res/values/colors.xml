@@ -1,0 +1,8 @@
+<resources>
+    <!-- Window background while Compose is starting up; matches the light theme surface. -->
+    <color name="window_background">#FFFFFBFF</color>
+
+    <!-- Launcher -->
+    <color name="launcher_background">#FF4A5BC4</color>
+    <color name="launcher_foreground">#FFFFFFFF</color>
+</resources>

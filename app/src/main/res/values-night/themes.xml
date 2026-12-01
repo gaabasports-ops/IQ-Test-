@@ -1,0 +1,9 @@
+<resources>
+    <!-- Dark variant: same edge-to-edge setup, light status bar icons. -->
+    <style name="Theme.ReasoningTest" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
