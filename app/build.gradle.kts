@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.ManagedVirtualDevice
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -49,6 +50,22 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        // Gradle Managed Device used by CI (and `./gradlew pixel6api34DebugAndroidTest` locally):
+        // a headless API 34 emulator image that Gradle downloads and drives itself, so instrumented
+        // tests need no physically connected phone. The ATD image is the lightweight test-device
+        // build of AOSP.
+        managedDevices {
+            devices {
+                maybeCreate<ManagedVirtualDevice>("pixel6api34").apply {
+                    device = "Pixel 6"
+                    apiLevel = 34
+                    systemImageSource = "aosp-atd"
+                }
+            }
+        }
     }
 
     compileOptions {
