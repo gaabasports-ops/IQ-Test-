@@ -133,10 +133,7 @@ data class TestSession(
  * @property question the question that was asked.
  * @property selectedIndex the option the user picked, or null when it was left unanswered.
  */
-data class ReviewItem(
-    val question: Question,
-    val selectedIndex: Int?,
-) {
+data class ReviewItem(val question: Question, val selectedIndex: Int?) {
     val isCorrect: Boolean get() = question.isCorrect(selectedIndex)
 
     /** The option the user picked, or null when unanswered. */

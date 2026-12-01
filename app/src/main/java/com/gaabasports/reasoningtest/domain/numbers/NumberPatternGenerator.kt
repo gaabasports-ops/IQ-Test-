@@ -117,6 +117,7 @@ internal class NumberPatternGenerator(private val random: Random) {
 
     private fun subtractConstant(@Suppress("UNUSED_PARAMETER") level: Level): Sequence {
         val step = random.nextInt(2, 10)
+
         // The start must be large enough that the sixth term stays positive.
         val start = random.nextInt(STEP_MULTIPLIER * step + 1, STEP_MULTIPLIER * step + 40)
         val terms = List(SHOWN_TERMS) { index -> start - index * step }

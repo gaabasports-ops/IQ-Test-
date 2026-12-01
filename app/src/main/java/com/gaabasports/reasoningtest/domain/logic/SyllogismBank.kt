@@ -72,7 +72,10 @@ internal object SyllogismBank {
         ),
         // 4 - some A are B, all B are C, therefore some A are C
         item(
-            premises = listOf(someAre("students", "cricket players"), allAre("cricket players", "people who wear white")),
+            premises = listOf(
+                someAre("students", "cricket players"),
+                allAre("cricket players", "people who wear white"),
+            ),
             correct = someAre("students", "people who wear white"),
             wrong = listOf(
                 allAre("students", "people who wear white"),
@@ -116,7 +119,10 @@ internal object SyllogismBank {
         ),
         // 7 - no A are B, all C are B, therefore no C are A
         item(
-            premises = listOf(noneAre("triangles", "shapes with four sides"), allAre("squares", "shapes with four sides")),
+            premises = listOf(
+                noneAre("triangles", "shapes with four sides"),
+                allAre("squares", "shapes with four sides"),
+            ),
             correct = noneAre("squares", "triangles"),
             wrong = listOf(
                 allAre("squares", "triangles"),
@@ -245,8 +251,7 @@ internal object SyllogismBank {
     private fun someAre(subject: String, predicate: String): Message =
         Message.Resource("syl_some_are", listOf(Message.Literal(subject), Message.Literal(predicate)))
 
-    private fun thisIsNot(group: String): Message =
-        Message.Resource("syl_this_is_not", listOf(Message.Literal(group)))
+    private fun thisIsNot(group: String): Message = Message.Resource("syl_this_is_not", listOf(Message.Literal(group)))
 
     private fun namedIs(name: String, group: String): Message =
         Message.Resource("syl_named_is", listOf(Message.Literal(name), Message.Literal(group)))
@@ -254,8 +259,7 @@ internal object SyllogismBank {
     private fun namedIsNot(name: String, group: String): Message =
         Message.Resource("syl_named_is_not", listOf(Message.Literal(name), Message.Literal(group)))
 
-    private fun oneOf(group: String): Message =
-        Message.Resource("syl_concl_one_of", listOf(Message.Literal(group)))
+    private fun oneOf(group: String): Message = Message.Resource("syl_concl_one_of", listOf(Message.Literal(group)))
 
     private fun notOneOf(group: String): Message =
         Message.Resource("syl_concl_not_one_of", listOf(Message.Literal(group)))
@@ -263,8 +267,7 @@ internal object SyllogismBank {
     private fun ifThen(condition: String, consequence: String): Message =
         Message.Resource("syl_if_then", listOf(Message.Literal(condition), Message.Literal(consequence)))
 
-    private fun statement(text: String): Message =
-        Message.Resource("syl_statement", listOf(Message.Literal(text)))
+    private fun statement(text: String): Message = Message.Resource("syl_statement", listOf(Message.Literal(text)))
 
     /** Drops the leading capital so a clause reads correctly in the middle of a sentence. */
     private fun String.inline(): String = replaceFirstChar { it.lowercase() }

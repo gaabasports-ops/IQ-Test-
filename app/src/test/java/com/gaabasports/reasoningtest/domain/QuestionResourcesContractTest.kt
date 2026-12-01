@@ -1,8 +1,8 @@
 package com.gaabasports.reasoningtest.domain
 
 import com.gaabasports.reasoningtest.testutil.StringResourceTable
-import kotlin.random.Random
 import org.junit.Test
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -91,6 +91,7 @@ class QuestionResourcesContractTest {
     private fun collect(message: Message, into: MutableMap<String, Int>) {
         when (message) {
             is Message.Literal -> Unit
+
             is Message.Resource -> {
                 val previous = into[message.key]
                 if (previous != null) {
@@ -103,6 +104,7 @@ class QuestionResourcesContractTest {
                 into[message.key] = message.args.size
                 message.args.forEach { collect(it, into) }
             }
+
             is Message.Join -> message.parts.forEach { collect(it, into) }
         }
     }

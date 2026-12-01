@@ -17,6 +17,7 @@ import com.gaabasports.reasoningtest.domain.Message
  */
 fun Message.asString(context: Context): String = when (this) {
     is Message.Literal -> value
+
     is Message.Resource -> {
         val id = resourceId(key)
         if (args.isEmpty()) {

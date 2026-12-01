@@ -7,8 +7,8 @@ import com.gaabasports.reasoningtest.domain.Question
 import com.gaabasports.reasoningtest.domain.QuestionGenerator
 import com.gaabasports.reasoningtest.domain.QuestionSection
 import com.gaabasports.reasoningtest.domain.WeekDay
-import kotlin.random.Random
 import org.junit.Test
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 

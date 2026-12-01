@@ -206,7 +206,14 @@ internal class ProblemSolvingGenerator(private val random: Random) {
             val answer = start - first + second - third + fourth
             numeric(
                 textKey = "ps_total_question_four_events",
-                textArgs = listOf(name, Message.of(start), Message.of(first), Message.of(second), Message.of(third), Message.of(fourth)),
+                textArgs = listOf(
+                    name,
+                    Message.of(start),
+                    Message.of(first),
+                    Message.of(second),
+                    Message.of(third),
+                    Message.of(fourth),
+                ),
                 answer = answer,
                 nearMisses = listOf(start, answer + second, answer - second, answer + 1, answer - 1, answer + first),
                 explanationKey = "ps_total_explain_four_events",
@@ -249,6 +256,7 @@ internal class ProblemSolvingGenerator(private val random: Random) {
             Level.HARD -> listOf(15, 20, 25, 30, 40)
         }
         val discount = discounts.random(random)
+
         // A multiple of 100 keeps the sale price a whole number for every discount in the list.
         val hundreds = when (level) {
             Level.EASY -> 2..10

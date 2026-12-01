@@ -63,10 +63,7 @@ private val DarkColors = darkColorScheme(
  * used as-is, so the app scales with the user's font size preference automatically.
  */
 @Composable
-fun ReasoningTestTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit,
-) {
+fun ReasoningTestTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         content = content,

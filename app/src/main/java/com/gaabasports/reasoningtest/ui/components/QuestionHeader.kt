@@ -32,12 +32,7 @@ private const val SECONDS_PER_MINUTE = 60L
  * @param elapsedSeconds whole seconds since the test started.
  */
 @Composable
-fun QuestionHeader(
-    questionNumber: Int,
-    totalQuestions: Int,
-    elapsedSeconds: Long,
-    modifier: Modifier = Modifier,
-) {
+fun QuestionHeader(questionNumber: Int, totalQuestions: Int, elapsedSeconds: Long, modifier: Modifier = Modifier) {
     val progressDescription = stringResource(R.string.test_progress_content_description)
     val timerDescription = stringResource(R.string.test_timer_content_description)
 

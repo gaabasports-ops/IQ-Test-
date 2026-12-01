@@ -23,8 +23,7 @@ object StringResourceTable {
     val entries: Map<String, String> by lazy { parse(locate()) }
 
     /** The template stored for [key]. */
-    fun template(key: String): String =
-        entries[key] ?: error("No <string name=\"$key\"> entry in strings.xml")
+    fun template(key: String): String = entries[key] ?: error("No <string name=\"$key\"> entry in strings.xml")
 
     /** How many positional arguments [key] expects, derived from its highest placeholder index. */
     fun argumentCount(key: String): Int = PLACEHOLDER.findAll(template(key))
@@ -44,8 +43,7 @@ object StringResourceTable {
         )
     }
 
-    private fun parse(file: File): Map<String, String> =
-        ENTRY.findAll(file.readText()).associate { match ->
+    private fun parse(file: File): Map<String, String> = ENTRY.findAll(file.readText()).associate { match ->
             match.groupValues[1] to unescape(match.groupValues[2].trim())
         }
 

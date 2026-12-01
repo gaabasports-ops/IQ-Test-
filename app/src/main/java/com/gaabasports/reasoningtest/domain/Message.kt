@@ -56,6 +56,7 @@ sealed interface Message {
      */
     fun render(resolve: (String) -> String): String = when (this) {
         is Literal -> value
+
         is Resource -> {
             val template = resolve(key)
             if (args.isEmpty()) {
@@ -65,6 +66,7 @@ sealed interface Message {
                 String.format(template, *renderedArgs)
             }
         }
+
         is Join -> parts.joinToString(separator) { it.render(resolve) }
     }
 
@@ -72,10 +74,12 @@ sealed interface Message {
     fun collectResourceKeys(into: MutableSet<String>) {
         when (this) {
             is Literal -> Unit
+
             is Resource -> {
                 into += key
                 args.forEach { it.collectResourceKeys(into) }
             }
+
             is Join -> parts.forEach { it.collectResourceKeys(into) }
         }
     }

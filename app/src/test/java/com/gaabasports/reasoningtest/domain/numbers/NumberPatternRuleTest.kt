@@ -5,10 +5,10 @@ import com.gaabasports.reasoningtest.domain.Message
 import com.gaabasports.reasoningtest.domain.Question
 import com.gaabasports.reasoningtest.domain.QuestionGenerator
 import com.gaabasports.reasoningtest.domain.QuestionSection
+import org.junit.Test
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlin.random.Random
-import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -86,8 +86,7 @@ class NumberPatternRuleTest {
         return join.parts.map { (it as Message.Literal).value.toInt() }
     }
 
-    private fun answerOf(question: Question): Int =
-        (question.correctAnswer as Message.Literal).value.toInt()
+    private fun answerOf(question: Question): Int = (question.correctAnswer as Message.Literal).value.toInt()
 
     private fun expectedRulesFor(level: Level): Set<String> = when (level) {
         Level.EASY -> setOf(CONSTANT_DIFFERENCE, CONSTANT_FACTOR)

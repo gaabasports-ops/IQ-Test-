@@ -60,10 +60,7 @@ class ReasoningTestViewModelTest {
      * Plays a whole test. [pick] receives the index of the correct option for each question and
      * returns the option to select, so callers can play perfectly or deliberately get it wrong.
      */
-    private fun playThrough(
-        viewModel: ReasoningTestViewModel,
-        pick: (correctIndex: Int) -> Int = { it },
-    ) {
+    private fun playThrough(viewModel: ReasoningTestViewModel, pick: (correctIndex: Int) -> Int = { it }) {
         repeat(20) {
             val correct = viewModel.inProgress().question.correctIndex
             viewModel.selectOption(pick(correct))

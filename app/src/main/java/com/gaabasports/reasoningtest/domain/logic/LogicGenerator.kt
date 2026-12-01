@@ -59,6 +59,7 @@ internal class LogicGenerator(private val random: Random) {
         }
         val position = positionsFor(peopleCount).random(random)
         val answer = Message.Literal(ranking[position.rank])
+
         // With only three people a fourth option is needed, so one unused name acts as a decoy.
         val optionPool = group.map { Message.Literal(it) } +
             if (peopleCount == 3) listOf(Message.Literal(names.last())) else emptyList()

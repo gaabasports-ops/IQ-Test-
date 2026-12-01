@@ -5,8 +5,8 @@ import com.gaabasports.reasoningtest.domain.Message
 import com.gaabasports.reasoningtest.domain.Question
 import com.gaabasports.reasoningtest.domain.QuestionGenerator
 import com.gaabasports.reasoningtest.domain.QuestionSection
-import kotlin.random.Random
 import org.junit.Test
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -85,8 +85,7 @@ class ProblemSolvingArithmeticTest {
         QuestionGenerator(Random(seed.toLong())).generate(level)
             .filter { it.section == QuestionSection.PROBLEM_SOLVING }
 
-    private fun answerOf(question: Question): Int =
-        (question.correctAnswer as Message.Literal).value.toInt()
+    private fun answerOf(question: Question): Int = (question.correctAnswer as Message.Literal).value.toInt()
 
     /** Every literal in the message tree, in the order the template uses them. */
     private fun numbers(message: Message): List<String> {
@@ -99,20 +98,30 @@ class ProblemSolvingArithmeticTest {
 
     private fun expectedAnswer(key: String, values: List<String>): Int = when (key) {
         "ps_price_question" -> values.number(0) * values.number(1)
+
         "ps_sharing_question" -> values.number(0) / values.number(1)
+
         "ps_speed_question_distance" -> values.number(0) * values.number(1)
+
         "ps_speed_question_time" -> values.number(0) / values.number(1)
+
         // index 0 is a name, so the arithmetic starts at index 1
         "ps_total_question_three_events" ->
             values.number(1) + values.number(2) - values.number(3) + values.number(4)
+
         "ps_total_question_four_events" ->
             values.number(1) - values.number(2) + values.number(3) - values.number(4) + values.number(5)
+
         "ps_discount_question" -> values.number(0) * 100 / (100 - values.number(1))
+
         "ps_workrate_question" -> values.number(0) * values.number(1) / values.number(2)
+
         // indices 0 and 2 are names
         "ps_age_question_gap" -> values.number(4) + values.number(1) * values.number(3) - values.number(1)
+
         // indices 0 and 1 are names
         "ps_age_question_ratio" -> values.number(2) / (values.number(3) + 1)
+
         else -> error("Unknown problem solving template: $key")
     }
 

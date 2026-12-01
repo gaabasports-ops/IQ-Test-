@@ -46,7 +46,10 @@ class SyllogismBankTest {
         assertTrue(conclusions.any { it.contains("syl_all_are") }, "No 'all' conclusion")
         assertTrue(conclusions.any { it.contains("syl_none_are") }, "No 'no' conclusion")
         assertTrue(conclusions.any { it.contains("syl_some_are") }, "No 'some' conclusion")
-        assertTrue(conclusions.any { it.contains("not_one_of") || it.contains("named_is_not") }, "No negative conclusion")
+        assertTrue(
+            conclusions.any { it.contains("not_one_of") || it.contains("named_is_not") },
+            "No negative conclusion",
+        )
     }
 
     @Test

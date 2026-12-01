@@ -1,8 +1,8 @@
 package com.gaabasports.reasoningtest.domain
 
 import com.gaabasports.reasoningtest.testutil.StringResourceTable
-import kotlin.random.Random
 import org.junit.Test
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -74,7 +74,9 @@ class QuestionGeneratorGuaranteesTest {
             }
 
             questions
-                .filter { it.section == QuestionSection.NUMBER_PATTERN || it.section == QuestionSection.PROBLEM_SOLVING }
+                .filter {
+                    it.section == QuestionSection.NUMBER_PATTERN || it.section == QuestionSection.PROBLEM_SOLVING
+                }
                 .forEach { question ->
                     question.options.forEach { option ->
                         val rendered = option.render(resolve)

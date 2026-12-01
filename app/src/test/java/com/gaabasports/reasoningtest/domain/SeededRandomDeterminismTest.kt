@@ -1,7 +1,7 @@
 package com.gaabasports.reasoningtest.domain
 
-import kotlin.random.Random
 import org.junit.Test
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
