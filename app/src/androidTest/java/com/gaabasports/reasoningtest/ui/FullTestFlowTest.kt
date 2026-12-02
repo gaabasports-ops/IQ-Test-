@@ -36,6 +36,9 @@ class FullTestFlowTest {
 
     private fun string(id: Int): String = composeRule.activity.getString(id)
 
+    /** Formats a string resource that has placeholders, the way the screen does. */
+    private fun string(id: Int, vararg args: Any): String = composeRule.activity.getString(id, *args)
+
     @Test
     fun startAnswerTwentyQuestionsThenSeeTheResults() {
         // The home screen states clearly that this is not a clinical IQ test.
