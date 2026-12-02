@@ -1,0 +1,25 @@
+# Settings shared by IDEs and by ktlint (run in CI with the ktlint CLI, see .github/workflows/ci.yml).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+# Kotlin: the `intellij_idea` code style is the one Android Studio's formatter produces, so the
+# code stays stable between the IDE and ktlint. 120 columns is the agreed line limit.
+[*.{kt,kts}]
+ktlint_code_style = intellij_idea
+max_line_length = 120
+# Compose screen and component functions are UpperCamelCase by convention (and are the factory-like
+# entry points of a composable tree), so exempt them from function-naming.
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{xml,yml,yaml,json,toml}]
+indent_size = 4

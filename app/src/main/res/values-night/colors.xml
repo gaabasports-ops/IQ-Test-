@@ -1,0 +1,4 @@
+<resources>
+    <!-- Window background while Compose is starting up; matches the dark theme surface. -->
+    <color name="window_background">#FF121318</color>
+</resources>

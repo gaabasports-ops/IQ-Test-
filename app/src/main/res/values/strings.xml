@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Question templates. The generators in the domain layer never hold user-facing text:
+      they emit Message.Resource keys plus arguments, and this file is the single place that
+      turns them into sentences. Translating this file translates every question.
+      Placeholders use the java.text format style (%1$s, %2$s, ...).
+    -->
+
+    <string name="app_name">Reasoning Test</string>
+
+    <!-- ================= Number patterns ================= -->
+    <string name="number_pattern_question">What is the next number in this pattern? %1$s, ___</string>
+    <string name="number_pattern_explain_add_constant">Every number is %1$s more than the one before it, so %2$s + %1$s = %3$s.</string>
+    <string name="number_pattern_explain_subtract_constant">Every number is %1$s less than the one before it, so %2$s - %1$s = %3$s.</string>
+    <string name="number_pattern_explain_multiply">Every number is multiplied by %1$s, so %2$s x %1$s = %3$s.</string>
+    <string name="number_pattern_explain_growing_differences">The gap between the numbers grows by 1 each time, so the next gap is %1$s and %2$s + %1$s = %3$s.</string>
+    <string name="number_pattern_explain_squares">These are the squares of consecutive whole numbers, so the next one is %1$s.</string>
+    <string name="number_pattern_explain_fibonacci">Each number is the sum of the two before it, so %1$s + %2$s = %3$s.</string>
+    <string name="number_pattern_explain_alternating_add">The pattern alternates between adding %1$s and adding %2$s. The next step adds %1$s again, so %3$s + %1$s = %4$s.</string>
+
+    <!-- ================= Verbal ================= -->
+    <string name="verbal_analogy_question">Find the missing word: %1$s is to %2$s as %3$s is to ___</string>
+    <string name="verbal_odd_question">Which word does not belong with the other three?</string>
+    <string name="verbal_opposite_question">Which word is the opposite of %1$s?</string>
+    <string name="verbal_synonym_question">Which word means the same as %1$s?</string>
+    <string name="verbal_analogy_explain">Both pairs share one relationship (%5$s): %1$s goes with %2$s, and %3$s goes with %4$s.</string>
+    <string name="verbal_odd_explain">%1$s does not belong: it is one of the %2$s, while the other three words are all %3$s.</string>
+    <string name="verbal_opposite_explain">%1$s and %2$s are opposites.</string>
+    <string name="verbal_synonym_explain">%1$s and %2$s mean almost the same thing.</string>
+
+    <!-- Relationships used by the analogy explanations -->
+    <string name="rel_part_of">a part of something larger</string>
+    <string name="rel_young_of">the young one of an animal</string>
+    <string name="rel_place_of_work">the place where someone works</string>
+    <string name="rel_used_to">what a tool is used for</string>
+    <string name="rel_produces">something an animal gives us</string>
+    <string name="rel_material_of_trade">the material someone works with</string>
+    <string name="rel_organ_function">the job of a body part</string>
+    <string name="rel_number_of_sides">the number of sides of a shape</string>
+    <string name="rel_grows_into">what something grows into</string>
+    <string name="rel_creates">something a maker produces</string>
+    <string name="rel_measures">the thing a tool measures</string>
+
+    <!-- Categories used by the odd-one-out explanations -->
+    <string name="cat_vegetables">vegetables</string>
+    <string name="cat_fruits">fruits</string>
+    <string name="cat_birds">birds</string>
+    <string name="cat_mammals">mammals</string>
+    <string name="cat_shapes">shapes</string>
+    <string name="cat_colours">colours</string>
+    <string name="cat_cutlery">pieces of cutlery</string>
+    <string name="cat_furniture">pieces of furniture</string>
+    <string name="cat_trees">trees</string>
+    <string name="cat_flowers">flowers</string>
+    <string name="cat_months">months</string>
+    <string name="cat_weekdays">days of the week</string>
+    <string name="cat_length_units">units of length</string>
+    <string name="cat_mass_units">units of mass</string>
+    <string name="cat_wind_instruments">wind instruments</string>
+    <string name="cat_string_instruments">string instruments</string>
+    <string name="cat_individual_sports">individual sports</string>
+    <string name="cat_team_sports">team sports</string>
+    <string name="cat_reading_material">things to read</string>
+    <string name="cat_writing_tools">writing tools</string>
+    <string name="cat_four_legged_animals">four-legged animals</string>
+    <string name="cat_solid_shapes">solid shapes</string>
+    <string name="cat_flat_shapes">flat shapes</string>
+
+    <!-- ================= Logic: ordering puzzle ================= -->
+    <string name="logic_ordering_clue">%1$s is taller than %2$s.</string>
+    <string name="logic_ordering_ask">Who is the %1$s?</string>
+    <string name="logic_ordering_explain">Reading the clues from tallest to shortest, %1$s must be the %2$s of the group.</string>
+    <string name="ordering_pos_tallest">tallest</string>
+    <string name="ordering_pos_shortest">shortest</string>
+    <string name="ordering_pos_second_tallest">second tallest</string>
+    <string name="ordering_pos_second_shortest">second shortest</string>
+
+    <!-- ================= Logic: day of the week ================= -->
+    <string name="logic_day_question_future">Today is %1$s. What day of the week will it be in %2$s days?</string>
+    <string name="logic_day_question_past">Today is %1$s. What day of the week was it %2$s days ago?</string>
+    <string name="logic_day_explain_future">Counting forward %2$s days from %1$s lands on %3$s.</string>
+    <string name="logic_day_explain_past">Counting back %2$s days from %1$s lands on %3$s.</string>
+    <string name="day_monday">Monday</string>
+    <string name="day_tuesday">Tuesday</string>
+    <string name="day_wednesday">Wednesday</string>
+    <string name="day_thursday">Thursday</string>
+    <string name="day_friday">Friday</string>
+    <string name="day_saturday">Saturday</string>
+    <string name="day_sunday">Sunday</string>
+
+    <!-- ================= Logic: syllogisms ================= -->
+    <string name="syl_all_are">All %1$s are %2$s.</string>
+    <string name="syl_none_are">No %1$s are %2$s.</string>
+    <string name="syl_some_are">Some %1$s are %2$s.</string>
+    <string name="syl_this_is_not">This one is not one of the %1$s.</string>
+    <string name="syl_named_is">%1$s is one of the %2$s.</string>
+    <string name="syl_named_is_not">%1$s is not one of the %2$s.</string>
+    <string name="syl_if_then">If %1$s, then %2$s.</string>
+    <string name="syl_statement">%1$s.</string>
+    <string name="syl_concl_one_of">It is one of the %1$s.</string>
+    <string name="syl_concl_not_one_of">It is not one of the %1$s.</string>
+    <string name="syl_concl_undetermined">It cannot be determined from the information given.</string>
+    <string name="syl_explain_chain_all">All %1$s are %2$s, and all %2$s are %3$s, so all %1$s are %3$s.</string>
+    <string name="syl_explain_none_chain">No %1$s are %2$s, and all %3$s are %2$s, so no %3$s are %1$s.</string>
+    <string name="syl_explain_some_all">Some %1$s are %2$s, and all %2$s are %3$s, so some %1$s are %3$s.</string>
+    <string name="syl_explain_tollens_terms">All %1$s are %2$s, and this one is not one of the %2$s, so it cannot be one of the %1$s.</string>
+    <string name="syl_explain_ponens_terms">All %1$s are %2$s, and this one is one of the %1$s, so it must be one of the %2$s.</string>
+    <string name="syl_explain_tollens_clauses">Whenever %1$s, %2$s. Because %3$s, it follows that %4$s.</string>
+    <string name="syl_ask">Which of these must be true?</string>
+    <string name="syl_explain_undetermined">The premises never connect %1$s with %2$s, so nothing can be concluded about them.</string>
+
+    <!-- ================= Problem solving ================= -->
+    <string name="ps_word_item">item</string>
+    <string name="ps_word_rupees">rupees</string>
+    <string name="ps_word_sweets">sweets</string>
+
+    <string name="ps_price_question">One %1$s costs %2$s %3$s. How much do %4$s of them cost in total?</string>
+    <string name="ps_price_explain">Each one costs %1$s, so %2$s of them cost %1$s x %2$s = %3$s.</string>
+
+    <string name="ps_sharing_question">%1$s %2$s are shared equally among %3$s children. How many does each child get?</string>
+    <string name="ps_sharing_explain">%1$s divided by %2$s is %3$s, so each child gets %3$s.</string>
+
+    <string name="ps_speed_question_distance">A train travels at %1$s km per hour. How far does it travel in %2$s hours?</string>
+    <string name="ps_speed_explain_distance">Distance is speed multiplied by time: %1$s x %2$s = %3$s km.</string>
+    <string name="ps_speed_question_time">A train has to cover %1$s km while travelling at %2$s km per hour. How many hours does the journey take?</string>
+    <string name="ps_speed_explain_time">Time is distance divided by speed: %1$s / %2$s = %3$s hours.</string>
+
+    <string name="ps_total_question_three_events">%1$s starts with %2$s coins, then wins %3$s, loses %4$s and wins %5$s. How many coins does %1$s have now?</string>
+    <string name="ps_total_explain_three_events">%1$s + %2$s - %3$s + %4$s = %5$s.</string>
+    <string name="ps_total_question_four_events">%1$s starts with %2$s coins, then loses %3$s, wins %4$s, loses %5$s and wins %6$s. How many coins does %1$s have now?</string>
+    <string name="ps_total_explain_four_events">%1$s - %2$s + %3$s - %4$s + %5$s = %6$s.</string>
+
+    <string name="ps_discount_question">A jacket is sold for %1$s %2$s after a discount of %3$s percent. What was the original price?</string>
+    <string name="ps_discount_explain">After the discount the sale price is %2$s percent of the original price: %1$s is %2$s percent of %3$s, so the original price was %3$s.</string>
+
+    <string name="ps_workrate_question">%1$s workers can build a wall in %2$s days. How many days would %3$s workers need, working at the same rate?</string>
+    <string name="ps_workrate_explain">The whole job takes %1$s x %2$s = %3$s worker-days, so %4$s workers need %3$s / %4$s = %5$s days.</string>
+
+    <string name="ps_age_question_gap">%1$s is %2$s years old and %3$s is %4$s times as old as %1$s. How old will %3$s be when %1$s is %5$s?</string>
+    <string name="ps_age_explain_gap">The age gap never changes: %1$s - %2$s = %3$s years. So when the younger one is %4$s, the older one is %4$s + %3$s = %5$s.</string>
+    <string name="ps_age_question_ratio">The ages of %1$s and %2$s add up to %3$s years, and %1$s is %4$s times as old as %2$s. How old is %2$s?</string>
+    <string name="ps_age_explain_ratio">The two ages add up to %1$s years and one is %2$s times the other, so the younger age is %1$s / %3$s = %4$s years.</string>
+    <!-- ================= Home screen ================= -->
+    <string name="home_title">Reasoning Test</string>
+    <string name="home_tagline">A brand-new set of 20 questions, every single time</string>
+    <string name="home_disclaimer">This is a practice quiz made for fun. It is not a clinical IQ test, it is not administered by a psychologist, and it does not measure your intelligence.</string>
+    <string name="home_level_label">Choose a level</string>
+    <string name="home_start">Start new test</string>
+    <string name="home_questions_summary">%1$d questions: %2$d number patterns, %3$d verbal, %4$d logic, %5$d problem solving</string>
+
+    <string name="level_easy">Easy</string>
+    <string name="level_easy_description">Small numbers and simple rules</string>
+    <string name="level_medium">Medium</string>
+    <string name="level_medium_description">Growing patterns and harder wording</string>
+    <string name="level_hard">Hard</string>
+    <string name="level_hard_description">Larger numbers, longer chains, age puzzles</string>
+
+    <!-- ================= Test screen ================= -->
+    <string name="test_title">Question %1$d of %2$d</string>
+    <string name="test_progress_content_description">Test progress</string>
+    <string name="test_timer_content_description">Time elapsed</string>
+    <string name="test_timer_format">%1$02d:%2$02d</string>
+    <string name="test_back">Back</string>
+    <string name="test_next">Next</string>
+    <string name="test_finish">Finish</string>
+    <string name="test_back_content_description">Go back to the previous question</string>
+
+    <string name="option_label_a">A</string>
+    <string name="option_label_b">B</string>
+    <string name="option_label_c">C</string>
+    <string name="option_label_d">D</string>
+    <string name="option_content_description">Option %1$s: %2$s</string>
+    <string name="option_selected">Selected</string>
+
+    <!-- ================= Results screen ================= -->
+    <string name="results_title">Your result</string>
+    <string name="results_score">%1$d out of %2$d</string>
+    <string name="results_score_content_description">You scored %1$d out of %2$d, which is %3$s</string>
+    <string name="results_time_label">Time taken</string>
+    <string name="results_level_label">Level</string>
+    <string name="results_review_title">Review of your wrong answers</string>
+    <string name="results_review_empty">No wrong answers. A perfect test.</string>
+    <string name="results_your_answer">Your answer: %1$s</string>
+    <string name="results_correct_answer">Correct answer: %1$s</string>
+    <string name="results_not_answered">Not answered</string>
+    <string name="results_explanation">Why: %1$s</string>
+    <string name="results_new_test">New test</string>
+    <string name="results_change_level">Change level</string>
+    <string name="results_disclaimer">This is a practice quiz made for fun. It is not a clinical IQ test, it is not administered by a psychologist, and it does not measure your intelligence.</string>
+
+    <string name="rating_excellent">Excellent</string>
+    <string name="rating_excellent_comment">You solved almost everything. Try the next level up.</string>
+    <string name="rating_above_average">Above average</string>
+    <string name="rating_above_average_comment">Strong result. A few more correct answers would move you up a band.</string>
+    <string name="rating_average">Average</string>
+    <string name="rating_average_comment">A solid start. Reading the explanations below will help most.</string>
+    <string name="rating_keep_practicing">Keep practicing</string>
+    <string name="rating_keep_practicing_comment">Every test is new, so keep going. The review below shows what to work on.</string>
+
+    <string name="section_number_pattern">Number pattern</string>
+    <string name="section_verbal">Verbal</string>
+    <string name="section_logic">Logic</string>
+    <string name="section_problem_solving">Problem solving</string>
+</resources>
