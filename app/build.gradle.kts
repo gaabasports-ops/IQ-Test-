@@ -60,7 +60,7 @@ android {
         // hosted on the machine running the build.
         managedDevices {
             localDevices {
-                maybeCreate<ManagedVirtualDevice>("pixel6api34").apply {
+                create<ManagedVirtualDevice>("pixel6api34") {
                     device = "Pixel 6"
                     apiLevel = 34
                     systemImageSource = "aosp-atd"
