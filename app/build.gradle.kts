@@ -56,9 +56,10 @@ android {
         // Gradle Managed Device used by CI (and `./gradlew pixel6api34DebugAndroidTest` locally):
         // a headless API 34 emulator image that Gradle downloads and drives itself, so instrumented
         // tests need no physically connected phone. The ATD image is the lightweight test-device
-        // build of AOSP.
+        // build of AOSP. AGP 9 renamed the `devices` container to `localDevices`; the device is
+        // hosted on the machine running the build.
         managedDevices {
-            devices {
+            localDevices {
                 maybeCreate<ManagedVirtualDevice>("pixel6api34").apply {
                     device = "Pixel 6"
                     apiLevel = 34
