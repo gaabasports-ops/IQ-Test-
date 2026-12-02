@@ -63,7 +63,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee gradle.log
+
+      # TEMPORARY diagnostics: the job log lives on a host this environment cannot reach, so the
+      # failure is replayed as an annotation, which the API does serve.
+      - name: Show build failure
+        if: failure()
+        run: |
+          grep -E "^e: |^\* What went wrong|^\* Try:|Execution failed for task|^FAILURE:|Could not" gradle.log \
+            | head -n 8 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
       - name: Upload test reports
         if: always()
@@ -88,7 +99,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Assemble debug
-        run: ./gradlew assembleDebug
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle.log
+
+      # TEMPORARY diagnostics: the job log lives on a host this environment cannot reach, so the
+      # failure is replayed as an annotation, which the API does serve.
+      - name: Show build failure
+        if: failure()
+        run: |
+          grep -E "^e: |^\* What went wrong|^\* Try:|Execution failed for task|^FAILURE:|Could not" gradle.log \
+            | head -n 8 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
@@ -119,7 +141,18 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run instrumented tests
-        run: ./gradlew pixel6api34DebugAndroidTest
+        run: |
+          set -o pipefail
+          ./gradlew pixel6api34DebugAndroidTest --stacktrace 2>&1 | tee gradle.log
+
+      # TEMPORARY diagnostics: the job log lives on a host this environment cannot reach, so the
+      # failure is replayed as an annotation, which the API does serve.
+      - name: Show build failure
+        if: failure()
+        run: |
+          grep -E "^e: |^\* What went wrong|^\* Try:|Execution failed for task|^FAILURE:|Could not" gradle.log \
+            | head -n 8 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
       - name: Upload device test reports
         if: always()
