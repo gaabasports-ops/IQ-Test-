@@ -174,12 +174,17 @@ class ReasoningTestViewModelTest {
         assertEquals(before, viewModel.uiState.value)
     }
 
+    /**
+     * The elapsed time in the UI state is a snapshot: it is recomputed when the timer ticks, not
+     * read on demand, so moving the clock alone changes nothing until the next tick.
+     */
     @Test
-    fun `elapsed time follows the clock`() {
+    fun `elapsed time is refreshed by the timer tick`() {
         val viewModel = viewModel()
         viewModel.startTest()
         now += 95_000
-        assertEquals(95, viewModel.inProgress().elapsedSeconds)
+        mainDispatcher.scheduler.advanceTimeBy(2_000)
+        assertEquals(97, viewModel.inProgress().elapsedSeconds)
     }
 
     // ---- results ---------------------------------------------------------

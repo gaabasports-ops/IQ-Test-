@@ -77,7 +77,7 @@ jobs:
       - name: Show dex failure
         if: failure()
         run: |
-          grep -E "cannot exceed|defined multiple times|Learn how to resolve|Multiple dex files|Required:|minSdk" gradle.log | head -n 12 | sed 's/%/%25/g' \
+          grep -inE "r8|d8|desugar|invoke-custom|duplicate|conflict|defined multiple|cannot exceed|Learn how to resolve|min-api|Error while merging" gradle.log | head -n 24 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
       - name: Show failing tests
         if: failure()
@@ -126,7 +126,7 @@ jobs:
       - name: Show dex failure
         if: failure()
         run: |
-          grep -E "cannot exceed|defined multiple times|Learn how to resolve|Multiple dex files|Required:|minSdk" gradle.log | head -n 12 | sed 's/%/%25/g' \
+          grep -inE "r8|d8|desugar|invoke-custom|duplicate|conflict|defined multiple|cannot exceed|Learn how to resolve|min-api|Error while merging" gradle.log | head -n 24 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
       - name: Show failing tests
         if: failure()
@@ -181,7 +181,7 @@ jobs:
       - name: Show dex failure
         if: failure()
         run: |
-          grep -E "cannot exceed|defined multiple times|Learn how to resolve|Multiple dex files|Required:|minSdk" gradle.log | head -n 12 | sed 's/%/%25/g' \
+          grep -inE "r8|d8|desugar|invoke-custom|duplicate|conflict|defined multiple|cannot exceed|Learn how to resolve|min-api|Error while merging" gradle.log | head -n 24 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
       - name: Show failing tests
         if: failure()
