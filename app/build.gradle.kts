@@ -8,6 +8,7 @@ plugins {
 android {
     namespace = "com.gaabasports.reasoningtest"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "com.gaabasports.reasoningtest"

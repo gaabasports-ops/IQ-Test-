@@ -4,6 +4,9 @@
 agp = "9.5.3"
 kotlin = "2.4.21"
 compileSdk = "37"
+# The platform for API 37 is published as 37.0/37.1/37.2; Compose 1.13 and its androidx
+# siblings require at least 37.1 (AAR metadata check), so the minor level is pinned too.
+compileSdkMinor = "1"
 targetSdk = "37"
 minSdk = "24"
 
