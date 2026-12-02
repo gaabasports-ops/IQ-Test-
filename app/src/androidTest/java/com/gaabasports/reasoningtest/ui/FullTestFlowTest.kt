@@ -15,6 +15,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.gaabasports.reasoningtest.MainActivity
 import com.gaabasports.reasoningtest.R
 import com.gaabasports.reasoningtest.domain.Level
+import com.gaabasports.reasoningtest.ui.home.HomeTestTags
+import com.gaabasports.reasoningtest.ui.results.ResultsTestTags
+import com.gaabasports.reasoningtest.ui.test.TestScreenTestTags
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
