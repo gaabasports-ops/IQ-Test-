@@ -72,7 +72,7 @@ jobs:
       - name: Show build failure
         if: failure()
         run: |
-          grep -v '^\s*$' gradle.log | tail -n 12 | sed 's/%/%25/g' \
+          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 10 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
       - name: Upload test reports
@@ -107,7 +107,7 @@ jobs:
       - name: Show build failure
         if: failure()
         run: |
-          grep -v '^\s*$' gradle.log | tail -n 12 | sed 's/%/%25/g' \
+          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 10 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
       - name: Upload debug APK
@@ -148,7 +148,7 @@ jobs:
       - name: Show build failure
         if: failure()
         run: |
-          grep -v '^\s*$' gradle.log | tail -n 12 | sed 's/%/%25/g' \
+          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 10 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
       - name: Upload device test reports
