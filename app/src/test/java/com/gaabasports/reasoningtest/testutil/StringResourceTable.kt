@@ -44,8 +44,8 @@ object StringResourceTable {
     }
 
     private fun parse(file: File): Map<String, String> = ENTRY.findAll(file.readText()).associate { match ->
-            match.groupValues[1] to unescape(match.groupValues[2].trim())
-        }
+        match.groupValues[1] to unescape(match.groupValues[2].trim())
+    }
 
     /** Undoes the escaping Android requires inside `<string>` values. */
     private fun unescape(raw: String): String {
