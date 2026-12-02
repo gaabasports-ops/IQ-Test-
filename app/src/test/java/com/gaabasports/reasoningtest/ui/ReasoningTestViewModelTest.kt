@@ -177,14 +177,20 @@ class ReasoningTestViewModelTest {
     /**
      * The elapsed time in the UI state is a snapshot: it is recomputed when the timer ticks, not
      * read on demand, so moving the clock alone changes nothing until the next tick.
+     *
+     * Advancing the scheduler by more than one tick is harmless here because the fake wall clock
+     * only moves once, so every tick that runs reports the same value.
      */
     @Test
     fun `elapsed time is refreshed by the timer tick`() {
         val viewModel = viewModel()
         viewModel.startTest()
+
         now += 95_000
-        mainDispatcher.scheduler.advanceTimeBy(2_500)
-        assertEquals(96, viewModel.inProgress().elapsedSeconds)
+        assertEquals(0, viewModel.inProgress().elapsedSeconds)
+
+        mainDispatcher.scheduler.advanceTimeBy(1_500)
+        assertEquals(95, viewModel.inProgress().elapsedSeconds)
     }
 
     // ---- results ---------------------------------------------------------

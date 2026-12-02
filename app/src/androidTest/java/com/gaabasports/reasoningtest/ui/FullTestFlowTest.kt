@@ -1,7 +1,7 @@
 package com.gaabasports.reasoningtest.ui
 
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -118,7 +118,7 @@ class FullTestFlowTest {
     }
 
     /** Reads the text of the node and asserts it is not blank. */
-    private fun androidx.compose.ui.test.SemanticsNodeInteraction.assertTextIsNotBlank() {
+    private fun SemanticsNodeInteraction.assertTextIsNotBlank() {
         val node = fetchSemanticsNode()
         val texts = node.config.getOrNull(SemanticsProperties.Text).orEmpty()
         check(texts.isNotEmpty() && texts.any { it.text.isNotBlank() }) {
