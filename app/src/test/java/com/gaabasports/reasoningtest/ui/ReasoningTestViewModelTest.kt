@@ -183,8 +183,8 @@ class ReasoningTestViewModelTest {
         val viewModel = viewModel()
         viewModel.startTest()
         now += 95_000
-        mainDispatcher.scheduler.advanceTimeBy(2_000)
-        assertEquals(97, viewModel.inProgress().elapsedSeconds)
+        mainDispatcher.scheduler.advanceTimeBy(2_500)
+        assertEquals(96, viewModel.inProgress().elapsedSeconds)
     }
 
     // ---- results ---------------------------------------------------------

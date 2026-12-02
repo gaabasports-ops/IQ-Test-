@@ -86,6 +86,9 @@ jobs:
           echo "--- dex merge detail ---"
           grep -A 6 "Error while merging dex archives" gradle.log | head -n 12 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
+          echo "--- daemon jvm args ---"
+          grep -m1 -iE "daemon.*jvm|jvmargs|Xmx" gradle.log | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=heap::${line}"; done || true
           echo "--- failing tests ---"
           python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True) for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
 
@@ -135,6 +138,9 @@ jobs:
           echo "--- dex merge detail ---"
           grep -A 6 "Error while merging dex archives" gradle.log | head -n 12 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
+          echo "--- daemon jvm args ---"
+          grep -m1 -iE "daemon.*jvm|jvmargs|Xmx" gradle.log | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=heap::${line}"; done || true
           echo "--- failing tests ---"
           python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True) for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
 
@@ -190,6 +196,9 @@ jobs:
           echo "--- dex merge detail ---"
           grep -A 6 "Error while merging dex archives" gradle.log | head -n 12 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
+          echo "--- daemon jvm args ---"
+          grep -m1 -iE "daemon.*jvm|jvmargs|Xmx" gradle.log | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=heap::${line}"; done || true
           echo "--- failing tests ---"
           python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True) for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
 
