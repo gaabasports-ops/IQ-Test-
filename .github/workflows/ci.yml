@@ -72,7 +72,7 @@ jobs:
       - name: Show build failure
         if: failure()
         run: |
-          grep -E "^e: |^\* What went wrong|^\* Try:|Execution failed for task|^FAILURE:|Could not" gradle.log \
+          grep -E "^e: |^w: .*(deprecat|error)|Execution failed for task|^FAILURE:|Could not|error:|^\* Exception|Caused by" gradle.log \
             | head -n 8 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
@@ -108,7 +108,7 @@ jobs:
       - name: Show build failure
         if: failure()
         run: |
-          grep -E "^e: |^\* What went wrong|^\* Try:|Execution failed for task|^FAILURE:|Could not" gradle.log \
+          grep -E "^e: |^w: .*(deprecat|error)|Execution failed for task|^FAILURE:|Could not|error:|^\* Exception|Caused by" gradle.log \
             | head -n 8 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
@@ -150,7 +150,7 @@ jobs:
       - name: Show build failure
         if: failure()
         run: |
-          grep -E "^e: |^\* What went wrong|^\* Try:|Execution failed for task|^FAILURE:|Could not" gradle.log \
+          grep -E "^e: |^w: .*(deprecat|error)|Execution failed for task|^FAILURE:|Could not|error:|^\* Exception|Caused by" gradle.log \
             | head -n 8 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
 
