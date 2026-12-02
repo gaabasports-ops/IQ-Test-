@@ -42,7 +42,16 @@ jobs:
           ./ktlint --version
 
       - name: Run ktlint
-        run: ./ktlint --relative "app/src/**/*.kt" "*.kts" "app/*.kts"
+        run: |
+          set -o pipefail
+          ./ktlint --relative "app/src/**/*.kt" "*.kts" "app/*.kts" 2>&1 | tee ktlint.log
+
+      # Violations are also attached to the check run, where the pull request shows them inline.
+      - name: Report ktlint violations
+        if: failure()
+        run: |
+          grep -E '^[^ ]+\.kts?:[0-9]+:[0-9]+' ktlint.log | head -n 20 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=ktlint::${line}"; done || true
 
   unit-tests:
     name: Unit tests
@@ -59,7 +68,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --stacktrace --console=plain 2>&1 | tee gradle.log
+
+      # Surfaces the compile/test failure in the pull request's checks, where it is readable
+      # without downloading the job log.
+      - name: Report build failure
+        if: failure()
+        run: |
+          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 20 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
+          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:200].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True)[:8] for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
 
       - name: Upload test reports
         if: always()
@@ -84,7 +104,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Assemble debug
-        run: ./gradlew assembleDebug
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace --console=plain 2>&1 | tee gradle.log
+
+      # Surfaces the compile/test failure in the pull request's checks, where it is readable
+      # without downloading the job log.
+      - name: Report build failure
+        if: failure()
+        run: |
+          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 20 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
+          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:200].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True)[:8] for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
@@ -115,7 +146,18 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run instrumented tests
-        run: ./gradlew pixel6api34DebugAndroidTest
+        run: |
+          set -o pipefail
+          ./gradlew pixel6api34DebugAndroidTest --stacktrace --console=plain 2>&1 | tee gradle.log
+
+      # Surfaces the compile/test failure in the pull request's checks, where it is readable
+      # without downloading the job log.
+      - name: Report build failure
+        if: failure()
+        run: |
+          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 20 | sed 's/%/%25/g' \
+            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
+          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:200].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True)[:8] for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
 
       - name: Upload device test reports
         if: always()
