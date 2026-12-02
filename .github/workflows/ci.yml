@@ -77,7 +77,7 @@ jobs:
       - name: Show dex failure
         if: failure()
         run: |
-          grep -A 30 "Error while merging dex archives" gradle.log | head -n 32 | sed 's/%/%25/g' \
+          grep -E "cannot exceed|defined multiple times|Learn how to resolve|Multiple dex files|Required:|minSdk" gradle.log | head -n 12 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
       - name: Show failing tests
         if: failure()
@@ -126,7 +126,7 @@ jobs:
       - name: Show dex failure
         if: failure()
         run: |
-          grep -A 30 "Error while merging dex archives" gradle.log | head -n 32 | sed 's/%/%25/g' \
+          grep -E "cannot exceed|defined multiple times|Learn how to resolve|Multiple dex files|Required:|minSdk" gradle.log | head -n 12 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
       - name: Show failing tests
         if: failure()
@@ -181,7 +181,7 @@ jobs:
       - name: Show dex failure
         if: failure()
         run: |
-          grep -A 30 "Error while merging dex archives" gradle.log | head -n 32 | sed 's/%/%25/g' \
+          grep -E "cannot exceed|defined multiple times|Learn how to resolve|Multiple dex files|Required:|minSdk" gradle.log | head -n 12 | sed 's/%/%25/g' \
             | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
       - name: Show failing tests
         if: failure()
