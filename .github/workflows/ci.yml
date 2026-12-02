@@ -32,6 +32,9 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
+      # The standalone CLI rather than the Gradle plugin: it applies exactly the rules pinned by
+      # .editorconfig (intellij_idea code style, 120 columns) with no extra plugin on the build
+      # classpath.
       - name: Install ktlint
         run: |
           curl -sSLo ktlint "https://github.com/pinterest/ktlint/releases/download/${KTLINT_VERSION}/ktlint"
@@ -39,14 +42,7 @@ jobs:
           ./ktlint --version
 
       - name: Run ktlint
-        run: ./ktlint --relative "app/src/**/*.kt" "*.kts" "app/*.kts" 2>&1 | tee ktlint-report.txt
-
-      - name: Upload ktlint report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: ktlint-report
-          path: ktlint-report.txt
+        run: ./ktlint --relative "app/src/**/*.kt" "*.kts" "app/*.kts"
 
   unit-tests:
     name: Unit tests
@@ -63,34 +59,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Run unit tests
-        run: |
-          set -o pipefail
-          ./gradlew testDebugUnitTest --stacktrace --console=plain 2>&1 | tee gradle.log
-
-      # TEMPORARY diagnostics: the job log lives on a host this environment cannot reach, so the
-      # failure is replayed as an annotation, which the API does serve.
-      - name: Show build failure
-        if: failure()
-        run: |
-          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 40 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
-      - name: Show dex failure
-        if: failure()
-        run: |
-          grep -inE "r8|d8|desugar|invoke-custom|duplicate|conflict|defined multiple|cannot exceed|Learn how to resolve|min-api|Error while merging" gradle.log | head -n 24 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
-      - name: Show failing tests
-        if: failure()
-        run: |
-          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True)[:10] for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
-          echo "--- dex merge detail ---"
-          grep -A 6 "Error while merging dex archives" gradle.log | head -n 12 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
-          echo "--- daemon jvm args ---"
-          grep -m1 -iE "daemon.*jvm|jvmargs|Xmx" gradle.log | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=heap::${line}"; done || true
-          echo "--- failing tests ---"
-          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True) for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
+        run: ./gradlew testDebugUnitTest
 
       - name: Upload test reports
         if: always()
@@ -115,34 +84,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Assemble debug
-        run: |
-          set -o pipefail
-          ./gradlew assembleDebug --stacktrace --console=plain 2>&1 | tee gradle.log
-
-      # TEMPORARY diagnostics: the job log lives on a host this environment cannot reach, so the
-      # failure is replayed as an annotation, which the API does serve.
-      - name: Show build failure
-        if: failure()
-        run: |
-          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 40 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
-      - name: Show dex failure
-        if: failure()
-        run: |
-          grep -inE "r8|d8|desugar|invoke-custom|duplicate|conflict|defined multiple|cannot exceed|Learn how to resolve|min-api|Error while merging" gradle.log | head -n 24 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
-      - name: Show failing tests
-        if: failure()
-        run: |
-          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True)[:10] for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
-          echo "--- dex merge detail ---"
-          grep -A 6 "Error while merging dex archives" gradle.log | head -n 12 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
-          echo "--- daemon jvm args ---"
-          grep -m1 -iE "daemon.*jvm|jvmargs|Xmx" gradle.log | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=heap::${line}"; done || true
-          echo "--- failing tests ---"
-          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True) for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
+        run: ./gradlew assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
@@ -173,34 +115,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run instrumented tests
-        run: |
-          set -o pipefail
-          ./gradlew pixel6api34DebugAndroidTest --stacktrace --console=plain 2>&1 | tee gradle.log
-
-      # TEMPORARY diagnostics: the job log lives on a host this environment cannot reach, so the
-      # failure is replayed as an annotation, which the API does serve.
-      - name: Show build failure
-        if: failure()
-        run: |
-          awk '/^FAILURE: Build failed/{f=1} f && NF' gradle.log | head -n 40 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=Gradle failure::${line}"; done || true
-      - name: Show dex failure
-        if: failure()
-        run: |
-          grep -inE "r8|d8|desugar|invoke-custom|duplicate|conflict|defined multiple|cannot exceed|Learn how to resolve|min-api|Error while merging" gradle.log | head -n 24 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
-      - name: Show failing tests
-        if: failure()
-        run: |
-          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True)[:10] for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
-          echo "--- dex merge detail ---"
-          grep -A 6 "Error while merging dex archives" gradle.log | head -n 12 | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=dex::${line}"; done || true
-          echo "--- daemon jvm args ---"
-          grep -m1 -iE "daemon.*jvm|jvmargs|Xmx" gradle.log | sed 's/%/%25/g' \
-            | while IFS= read -r line; do echo "::error title=heap::${line}"; done || true
-          echo "--- failing tests ---"
-          python3 -c 'import glob,xml.etree.ElementTree as E; [print("::error %s::%s" % (c.get("classname","?").split(".")[-1] + " " + c.get("name","?"), (n.get("message") or "")[:250].replace("%","%25").replace(chr(10)," "))) for f in glob.glob("app/build/test-results/**/*.xml", recursive=True) for c in E.parse(f).getroot().iter("testcase") for n in c if n.tag in ("failure","error")]' || true
+        run: ./gradlew pixel6api34DebugAndroidTest
 
       - name: Upload device test reports
         if: always()
@@ -229,13 +144,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # The keystore never lives in the repository: it is stored as a base64 secret and written to
+      # a temporary file for this job only. See README.md for how to create the four secrets.
       - name: Decode keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
 
-      - name: Build signed release
+      - name: Build release APK
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -249,7 +165,7 @@ jobs:
           name: release-apk
           path: app/build/outputs/apk/release/*.apk
 
-      - name: Attach APK to GitHub Release
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           files: app/build/outputs/apk/release/*.apk

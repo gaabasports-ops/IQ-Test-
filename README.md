@@ -81,7 +81,9 @@ the other side of a ratio), not random numbers.
 
 ## Building and running
 
-Requirements: JDK 17 and the Android SDK with platform 37. Nothing else is downloaded at runtime.
+Requirements: JDK 17 and the Android SDK with platform **37.1** (Android Studio's SDK Manager
+lists it as "Android 37.1"; it is the minor level Compose 1.13 requires). Nothing else is
+downloaded at runtime.
 
 ```bash
 git clone https://github.com/gaabasports-ops/IQ-Test-.git
@@ -95,7 +97,8 @@ backend or network connection. `local.properties` with `sdk.dir=…` is created 
 is git-ignored.
 
 Versions are pinned in `gradle/libs.versions.toml`: Kotlin 2.4.21, AGP 9.5.3, Gradle 9.9.3,
-Compose BOM 2026.11.01, `minSdk` 24, `compileSdk`/`targetSdk` 37, Java 17 bytecode.
+Compose BOM 2026.11.01, `minSdk` 24, `compileSdk` 37.1 (`compileSdk` + `compileSdkMinor`),
+`targetSdk` 37, Java 17 bytecode. `gradle.properties` sets a 4 GB daemon heap, which D8 needs.
 
 ## Tests
 
