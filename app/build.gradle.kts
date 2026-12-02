@@ -1,4 +1,3 @@
-import com.android.build.api.dsl.ManagedVirtualDevice
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -60,7 +59,7 @@ android {
         // hosted on the machine running the build.
         managedDevices {
             localDevices {
-                create<ManagedVirtualDevice>("pixel6api34") {
+                create("pixel6api34") {
                     device = "Pixel 6"
                     apiLevel = 34
                     systemImageSource = "aosp-atd"
